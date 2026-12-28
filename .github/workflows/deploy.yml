@@ -125,6 +125,9 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_KEY }}
           port: 22
+          # 기본값 10m 은 대용량 레이어 pull + 헬스 대기 + certbot + 이미지 정리가 겹칠 때
+          # 막바지에 끊긴다(2026-12-28 배포 52202746205 / 52207240000 실측).
+          command_timeout: 20m
           envs: BRANCH_NAME, GITHUB_ACTOR, GITHUB_TOKEN, ENV_DOCKER_B64, COMPOSE_ENV_B64, APP_IMAGE_TAG, BACKUP_ENCRYPT_RECIPIENT
           script: |
             # 실패를 조용히 넘기지 않는다. 이 스크립트는 과거 `set -e` 가 없어
